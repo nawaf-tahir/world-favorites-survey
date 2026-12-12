@@ -2,7 +2,7 @@
 -- The app creates these automatically on first start.
 -- You do NOT need to run this script. It is here for documentation, and the
 -- SELECT queries at the bottom are useful for your database screenshots
--- (Azure Portal > your SQL database > Query editor).
+-- (connect with SQL Server Management Studio or VS Code using the RDS endpoint).
 
 IF OBJECT_ID('dbo.Continents', 'U') IS NULL
 CREATE TABLE dbo.Continents (

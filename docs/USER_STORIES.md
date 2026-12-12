@@ -20,9 +20,9 @@ Priority: 1 = Must Have, 2 = Should Have, 3 = Nice to Have.
 | US-09 | Validate Form Input | Survey Form | 2 | 2 |
 | US-10 | Use the App on Mobile | User Experience | 3 | 1 |
 | US-11 | Provide a REST API Endpoint | Back End | 1 | 5 |
-| US-12 | Store Data in Azure SQL Database | Database | 1 | 5 |
+| US-12 | Store Data in Amazon RDS SQL Server | Database | 1 | 5 |
 | US-13 | Keep Source Code in GitHub | DevOps | 1 | 1 |
-| US-14 | Continuous Deployment to Azure | DevOps | 1 | 3 |
+| US-14 | Continuous Deployment to AWS | DevOps | 1 | 3 |
 
 ## Details
 
@@ -161,9 +161,9 @@ Acceptance Criteria:
 - GET /api/options, GET /api/stats and GET /api/health are available
 - API returns JSON and proper HTTP status codes (200, 201, 204, 400, 404, 500)
 
-### US-12: Store Data in Azure SQL Database
+### US-12: Store Data in Amazon RDS SQL Server
 
-As a Developer, I want to store the data in Azure SQL Database with related tables, so that the data is saved safely and is normalized.
+As a Developer, I want to store the data in an Amazon RDS for SQL Server database with related tables, so that the data is saved safely and is normalized.
 
 Area: Database | Priority: 1 | Story Points: 5
 
@@ -171,7 +171,7 @@ Acceptance Criteria:
 
 - Tables Continents, Foods, Sports and SurveyResponses are created
 - SurveyResponses uses Foreign Keys to the 3 lookup tables
-- Database login details are kept in App Service Environment Variables, not in the code
+- Database login details are kept in Elastic Beanstalk Environment Properties, not in the code
 - All queries use parameters to prevent SQL Injection
 
 ### US-13: Keep Source Code in GitHub
@@ -187,14 +187,14 @@ Acceptance Criteria:
 - node_modules and secrets are excluded with .gitignore
 - README explains how to run and deploy the app
 
-### US-14: Continuous Deployment to Azure
+### US-14: Continuous Deployment to AWS
 
-As a Developer, I want to deploy automatically to Azure App Service when I push to GitHub, so that the live site is always up to date.
+As a Developer, I want to deploy automatically to AWS Elastic Beanstalk when I push to GitHub, so that the live site is always up to date.
 
 Area: DevOps | Priority: 1 | Story Points: 3
 
 Acceptance Criteria:
 
-- GitHub Actions workflow is created from the App Service Deployment Center
-- Every push to main runs the tests and deploys the app
-- The app is reachable on a public azurewebsites.net URL
+- GitHub Actions workflow runs on every push to main
+- The workflow runs the tests first and only deploys if all tests pass
+- The app is reachable on a public elasticbeanstalk.com URL

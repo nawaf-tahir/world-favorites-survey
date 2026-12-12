@@ -1,6 +1,6 @@
-// Table definitions for Azure SQL Database.
+// Table definitions for SQL Server (Amazon RDS for SQL Server).
 // Each statement is safe to run many times (it only creates a table if it is missing).
-// The same SQL is in database/schema.sql so you can run it in the Azure Query editor.
+// The same SQL is in database/schema.sql for documentation.
 
 const SCHEMA_STATEMENTS = [
   `IF OBJECT_ID('dbo.Continents', 'U') IS NULL

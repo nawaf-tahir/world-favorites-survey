@@ -1,4 +1,4 @@
-// Entry point. Azure App Service runs "npm start", which runs this file.
+// Entry point. AWS Elastic Beanstalk runs "npm start", which runs this file.
 
 const { createApp } = require('./src/app');
 const { createStore } = require('./src/db');

@@ -1,7 +1,7 @@
 {
   "name": "world-favorites-survey",
   "version": "1.0.0",
-  "description": "World Favorites Survey - a CRUD web app (Node.js, Express, Bootstrap, Azure SQL) deployed on Azure App Service",
+  "description": "World Favorites Survey - a CRUD web app (Vue, Bootstrap, Node.js, Express, SQL Server) deployed on AWS Elastic Beanstalk",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

@@ -1,4 +1,4 @@
-// Picks the storage: Azure SQL when DB_SERVER is set, otherwise in-memory (local dev).
+// Picks the storage: SQL Server (Amazon RDS) when DB_SERVER is set, otherwise in-memory (local dev).
 
 const { createSqlStore } = require('./sqlStore');
 const { createMemoryStore } = require('./memoryStore');

@@ -1,5 +1,5 @@
-// Azure SQL Database storage, using the "mssql" package.
-// Connection details come from environment variables (App Service > Environment variables).
+// SQL Server storage (Amazon RDS for SQL Server), using the "mssql" package.
+// Connection details come from environment variables (Elastic Beanstalk > Configuration > Environment properties).
 
 const sql = require('mssql');
 const { SCHEMA_STATEMENTS } = require('./schema');
@@ -17,9 +17,10 @@ function createSqlStore(env) {
     user: env.DB_USER,
     password: env.DB_PASSWORD,
     port: Number(env.DB_PORT || 1433),
-    options: { encrypt: true, trustServerCertificate: false },
+    // Connection is always encrypted. Amazon RDS uses its own certificate authority,
+    // so set DB_TRUST_SERVER_CERTIFICATE=true there.
+    options: { encrypt: true, trustServerCertificate: env.DB_TRUST_SERVER_CERTIFICATE === 'true' },
     pool: { max: 10, min: 0, idleTimeoutMillis: 30000 },
-    // The free serverless database pauses when idle and can take up to a minute to wake up.
     connectionTimeout: 60000,
     requestTimeout: 30000,
   };
@@ -38,7 +39,23 @@ function createSqlStore(env) {
     }
   }
 
+  // Amazon RDS for SQL Server does not create a database for you, so create it if missing.
+  async function ensureDatabase() {
+    if (!/^[A-Za-z0-9_]+$/.test(config.database)) throw new Error('DB_NAME may only contain letters, numbers and _');
+    const master = await new sql.ConnectionPool({ ...config, database: 'master' }).connect();
+    try {
+      await master.request().query(`IF DB_ID('${config.database}') IS NULL CREATE DATABASE [${config.database}];`);
+    } finally {
+      await master.close();
+    }
+  }
+
   async function setup() {
+    try {
+      await ensureDatabase();
+    } catch (err) {
+      console.warn(`Could not check/create database "${config.database}": ${err.message}`);
+    }
     const pool = await connectWithRetry();
     for (const statement of SCHEMA_STATEMENTS) {
       await pool.request().query(statement);
@@ -117,7 +134,7 @@ function createSqlStore(env) {
   }
 
   return {
-    kind: 'azure-sql',
+    kind: 'sql-server',
 
     init: ready,
 
