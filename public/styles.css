@@ -1,0 +1,44 @@
+:root {
+  --brand: #0f6e8c;
+  --brand-dark: #0a4f66;
+  --accent: #f4a259;
+}
+
+body {
+  background: #f4f7f9;
+}
+
+.bg-brand { background-color: var(--brand) !important; }
+.text-brand { color: var(--brand); }
+
+.btn-brand {
+  background-color: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
+.btn-brand:hover,
+.btn-brand:focus {
+  background-color: var(--brand-dark);
+  border-color: var(--brand-dark);
+  color: #fff;
+}
+
+.hero {
+  background: linear-gradient(120deg, var(--brand) 0%, var(--brand-dark) 60%, #1b3a4b 100%);
+}
+
+.card { border: 0; border-radius: 0.75rem; }
+
+.stat-row { margin-bottom: 0.6rem; }
+.stat-row .progress { height: 0.5rem; }
+.stat-row .progress-bar { background-color: var(--accent); }
+
+.table > tbody > tr.editing-row > * { --bs-table-bg-state: #fff1dc; }
+
+#searchBox { min-width: 220px; }
+
+.empty-state { color: #8a99a6; }
+
+#continentFilter { width: auto; }
+
+[v-cloak] { display: none; }
